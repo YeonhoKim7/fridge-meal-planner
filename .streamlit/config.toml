@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#197353"
+backgroundColor = "#FFFDF5"
+secondaryBackgroundColor = "#EEF6EB"
+textColor = "#253933"
+borderColor = "#CFDED0"
+linkColor = "#197353"
+orangeColor = "#AA4E15"
+greenColor = "#197353"
+baseRadius = "large"
+buttonRadius = "medium"
+baseFontSize = 16
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+showWidgetBorder = true
+
+[browser]
+gatherUsageStats = false
