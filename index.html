@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
     <style>
       html, body, #app { width: 100%; height: 100%; margin: 0; }
-      body { background: #fffdf5; color: #253933; }
+      body { background: #fff9f0; color: #302a2c; }
       .loading-message { padding: 2rem; font: 1rem system-ui, sans-serif; }
     </style>
   </head>
@@ -16,17 +16,23 @@
     <div id="app"><p class="loading-message" role="status">냉장고 먹방 플래너를 준비하고 있어요.</p></div>
     <script type="module">
       const app = document.getElementById('app');
-      const appPaths = [
-        'streamlit_app.py',
-        'planner.py',
-        'data/recipes.json',
-        'assets/pocket_fridge.png',
-      ];
-      const files = Object.fromEntries(
-        appPaths.map((path) => [path, { url: new URL(path, document.baseURI).href }]),
-      );
+      const catalogPath = 'data/recipes.json';
+      function releaseUrl(path) {
+        const url = new URL(path, document.baseURI);
+        url.searchParams.set('v', 'food-photos-1');
+        return url.href;
+      }
       try {
-        const { mount } = await import('https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js');
+        const [{ mount }, catalogResponse] = await Promise.all([
+          import('https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js'),
+          fetch(releaseUrl(catalogPath)),
+        ]);
+        if (!catalogResponse.ok) throw new Error('Could not load the recipe catalog');
+        const catalog = await catalogResponse.text();
+        const photoPaths = JSON.parse(catalog).recipes.map(({ id }) => `assets/food/${id}.webp`);
+        const paths = ['streamlit_app.py', 'planner.py', 'assets/pocket_fridge.png', ...photoPaths];
+        const files = Object.fromEntries(paths.map((path) => [path, { url: releaseUrl(path) }]));
+        files[catalogPath] = catalog;
         mount({
           entrypoint: 'streamlit_app.py',
           files,
@@ -34,14 +40,16 @@
             'browser.gatherUsageStats': false,
             'client.toolbarMode': 'viewer',
             'theme.base': 'light',
-            'theme.primaryColor': '#197353',
-            'theme.backgroundColor': '#FFFDF5',
-            'theme.secondaryBackgroundColor': '#EEF6EB',
-            'theme.textColor': '#253933',
-            'theme.borderColor': '#CFDED0',
-            'theme.linkColor': '#197353',
-            'theme.orangeColor': '#AA4E15',
-            'theme.greenColor': '#197353',
+            'theme.primaryColor': '#A8324A',
+            'theme.backgroundColor': '#FFF9F0',
+            'theme.secondaryBackgroundColor': '#EDF4E8',
+            'theme.textColor': '#302A2C',
+            'theme.borderColor': '#D9D8CB',
+            'theme.linkColor': '#A8324A',
+            'theme.redColor': '#A8324A',
+            'theme.orangeColor': '#9A4B1C',
+            'theme.greenColor': '#236348',
+            'theme.dataframeHeaderBackgroundColor': '#EDF4E8',
             'theme.baseRadius': 'large',
             'theme.buttonRadius': 'medium',
             'theme.baseFontSize': 16,

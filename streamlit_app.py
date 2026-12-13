@@ -5,11 +5,12 @@ from pathlib import Path
 
 import streamlit as st
 
-from planner import Adjustment, Meal, Search, build_plans, load_catalog, recommend, suggest_adjustments
+from planner import Adjustment, Meal, Recipe, Search, build_plans, load_catalog, recommend, suggest_adjustments
 
 
 APP_DIR = Path(__file__).resolve().parent
 MASCOT = APP_DIR / "assets" / "pocket_fridge.png"
+FOOD_PHOTO_DIR = APP_DIR / "assets" / "food"
 PRIORITIES = {
     "cost": "장보기 비용이 적은 순",
     "stock": "보유 재료를 많이 쓰는 순",
@@ -76,22 +77,48 @@ def explain_adjustment(search: Search, option: Adjustment) -> str:
     return " · ".join(changes)
 
 
+def show_food_photo(recipe: Recipe) -> None:
+    photo = FOOD_PHOTO_DIR / f"{recipe.id}.webp"
+    if photo.is_file():
+        st.image(str(photo), width="stretch", alt=f"{recipe.name} 음식 예시 사진")
+        st.caption(recipe.name)
+    else:
+        st.caption(f"{recipe.name} · 사진을 불러오지 못했어요")
+
+
+def show_meal_photos(meal: Meal) -> None:
+    with st.container(horizontal=True, gap="small"):
+        for recipe in meal.recipes:
+            with st.container(width=128 if len(meal.recipes) > 1 else 168, gap="xsmall"):
+                show_food_photo(recipe)
+
+
 def show_meal_card(meal: Meal, selected: bool) -> None:
-    with st.container(border=True, gap="small"):
-        if selected:
-            st.badge("선택한 메뉴", icon=":material/check:", color="green")
-        st.subheader(meal.title)
-        st.markdown(
-            f"**{won(meal.cost)}** 예상 장보기 · **{meal.minutes}분** 조리 · **{meal.used_count}종** 보유 재료 활용"
-        )
-        missing = [item.name for item in meal.items if item.missing]
-        if missing:
-            st.caption("살 재료 · " + ", ".join(missing))
-        else:
-            st.caption("냉장고 재료로 바로 만들 수 있어요.")
-        if not selected:
-            st.button("이 메뉴 고르기", key=f"pick_{meal.id}", icon=":material/restaurant:",
-                      width="stretch", on_click=select_meal, args=(meal.id,))
+    card_key = f"meal_{meal.id.replace('+', '-')}"
+    with st.container(border=True, gap="small", key=card_key):
+        art, copy = st.columns([1.15, 1.55], gap="medium", vertical_alignment="center")
+        with art:
+            show_meal_photos(meal)
+        with copy:
+            show_meal_card_text(meal, selected)
+
+
+def show_meal_card_text(meal: Meal, selected: bool) -> None:
+    if selected:
+        st.badge("선택한 메뉴", icon=":material/check:", color="red")
+    st.subheader(meal.title)
+    with st.container(horizontal=True, gap="small"):
+        st.badge(f"장보기 {won(meal.cost)}", icon=":material/shopping_basket:", color="red")
+        st.badge(f"조리 {meal.minutes}분", icon=":material/schedule:", color="orange")
+        st.badge(f"보유 재료 {meal.used_count}종 활용", icon=":material/kitchen:", color="green")
+    missing = [item.name for item in meal.items if item.missing]
+    if missing:
+        st.caption("살 재료 · " + ", ".join(missing))
+    else:
+        st.caption("냉장고 재료로 바로 만들 수 있어요.")
+    if not selected:
+        st.button("이 메뉴 고르기", key=f"pick_{meal.id}", icon=":material/restaurant:",
+                  on_click=select_meal, args=(meal.id,))
 
 
 def select_meal(meal_id: str) -> None:
@@ -146,17 +173,17 @@ if "search" not in st.session_state:
     st.session_state.selected_meal = None
 
 with st.container(border=True):
-    hero_copy, hero_art = st.columns([4, 1.2], vertical_alignment="center")
+    hero_copy, hero_art = st.columns([3, 1], vertical_alignment="center")
     with hero_copy:
         st.title("냉장고 먹방 플래너")
-        st.markdown("냉장고 속 재료를 골라 보세요. **포키**가 오늘 먹을 메뉴와 장보기 목록을 찾아드려요.")
-        st.caption("재료 선택 → 예산과 시간 입력 → 한 끼 고르기")
+        st.markdown("**냉장고에 뭐 있어요?** 포키가 지금 있는 재료로 오늘 한 끼를 골라드려요.")
+        st.caption("메인과 사이드, 장보기 비용과 조리 시간을 한눈에 볼 수 있어요.")
         st.button("예시로 시작", key="example", on_click=show_example, icon=":material/auto_awesome:")
     with hero_art:
         with st.container(horizontal_alignment="center"):
-            mascot_image(152, "당근 자석을 붙인 민트색 냉장고 캐릭터 포키")
+            mascot_image(176, "당근 자석을 붙인 민트색 냉장고 캐릭터 포키")
 
-form_panel, results_panel = st.columns([1, 1.4], gap="large")
+form_panel, results_panel = st.columns([1, 1.55], gap="large")
 
 with form_panel:
     with st.container(border=True):
@@ -202,8 +229,14 @@ with results_panel:
     st.header("오늘의 추천")
     if search is None:
         with st.container(border=True):
-            st.markdown("**포키와 오늘의 메뉴를 골라봐요.**")
-            st.write("냉장고 재료와 조건을 입력하거나 상단의 **예시로 시작**을 눌러 보세요.")
+            st.subheader("달걀과 밥으로 차리는 한 끼")
+            st.write("보유 재료를 고르면 만들 수 있는 메뉴와 추가로 살 재료를 알려드려요.")
+            starter = [recipe for recipe in recipes if recipe.id in {"egg_fried_rice", "crispy_dumplings"}]
+            if starter:
+                for column, recipe in zip(st.columns(len(starter), gap="small"), starter):
+                    with column:
+                        show_food_photo(recipe)
+                st.caption("요리 사진은 메뉴 예시입니다.")
     else:
         st.caption(f"{search.servings}인분 · 예산 {won(search.budget)} · {search.minutes}분 이내 · {PRIORITIES[search.priority]}")
         if draft != search:
@@ -233,6 +266,7 @@ with results_panel:
                     st.markdown(f"**{explain_adjustment(search, option)}**")
                     st.write(option.meal.title)
                     st.caption(f"예산 {won(option.budget)} · {option.time_limit}분 이내")
+                    show_meal_photos(option.meal)
                     st.button("이 조건으로 다시 추천", key=f"adjust_{option.kind}",
                               on_click=apply_adjustment, args=(search, option),
                               icon=":material/refresh:", width="stretch")
