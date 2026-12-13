@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>냉장고 먹방 플래너</title>
+    <link rel="icon" type="image/png" href="./assets/pocket_fridge.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+    <style>
+      html, body, #app { width: 100%; height: 100%; margin: 0; }
+      body { background: #fffdf5; color: #253933; }
+      .loading-message { padding: 2rem; font: 1rem system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="app"><p class="loading-message" role="status">냉장고 먹방 플래너를 준비하고 있어요.</p></div>
+    <script type="module">
+      const app = document.getElementById('app');
+      const appPaths = [
+        'streamlit_app.py',
+        'planner.py',
+        'data/recipes.json',
+        'assets/pocket_fridge.png',
+      ];
+      const files = Object.fromEntries(
+        appPaths.map((path) => [path, { url: new URL(path, document.baseURI).href }]),
+      );
+      try {
+        const { mount } = await import('https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js');
+        mount({
+          entrypoint: 'streamlit_app.py',
+          files,
+          streamlitConfig: {
+            'browser.gatherUsageStats': false,
+            'client.toolbarMode': 'viewer',
+            'theme.base': 'light',
+            'theme.primaryColor': '#197353',
+            'theme.backgroundColor': '#FFFDF5',
+            'theme.secondaryBackgroundColor': '#EEF6EB',
+            'theme.textColor': '#253933',
+            'theme.borderColor': '#CFDED0',
+            'theme.linkColor': '#197353',
+            'theme.orangeColor': '#AA4E15',
+            'theme.greenColor': '#197353',
+            'theme.baseRadius': 'large',
+            'theme.buttonRadius': 'medium',
+            'theme.baseFontSize': 16,
+            'theme.showWidgetBorder': true,
+          },
+        }, app);
+      } catch (error) {
+        console.error(error);
+        app.textContent = '앱을 불러오지 못했어요. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.';
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+{
+  "ingredients": {
+    "달걀": {
+      "unit": "개",
+      "pack": 10,
+      "price": 4200,
+      "track_quantity": true
+    },
+    "밥": {
+      "unit": "g",
+      "pack": 210,
+      "price": 1500,
+      "track_quantity": true
+    },
+    "대파": {
+      "unit": "g",
+      "pack": 200,
+      "price": 1900,
+      "track_quantity": true
+    },
+    "식용유": {
+      "unit": "mL",
+      "pack": 500,
+      "price": 4900,
+      "track_quantity": false
+    },
+    "소금": {
+      "unit": "g",
+      "pack": 250,
+      "price": 1500,
+      "track_quantity": false
+    },
+    "김치": {
+      "unit": "g",
+      "pack": 300,
+      "price": 4900,
+      "track_quantity": true
+    },
+    "참치": {
+      "unit": "g",
+      "pack": 100,
+      "price": 2300,
+      "track_quantity": true
+    },
+    "마요네즈": {
+      "unit": "g",
+      "pack": 200,
+      "price": 3200,
+      "track_quantity": false
+    },
+    "간장": {
+      "unit": "mL",
+      "pack": 300,
+      "price": 4300,
+      "track_quantity": false
+    },
+    "김가루": {
+      "unit": "g",
+      "pack": 20,
+      "price": 2400,
+      "track_quantity": true
+    },
+    "버터": {
+      "unit": "g",
+      "pack": 80,
+      "price": 3300,
+      "track_quantity": true
+    },
+    "소면": {
+      "unit": "g",
+      "pack": 500,
+      "price": 3900,
+      "track_quantity": true
+    },
+    "고추장": {
+      "unit": "g",
+      "pack": 200,
+      "price": 3500,
+      "track_quantity": false
+    },
+    "식초": {
+      "unit": "mL",
+      "pack": 250,
+      "price": 2000,
+      "track_quantity": false
+    },
+    "설탕": {
+      "unit": "g",
+      "pack": 300,
+      "price": 2200,
+      "track_quantity": false
+    },
+    "오이": {
+      "unit": "g",
+      "pack": 180,
+      "price": 1500,
+      "track_quantity": true
+    },
+    "순두부": {
+      "unit": "g",
+      "pack": 350,
+      "price": 1900,
+      "track_quantity": true
+    },
+    "두부": {
+      "unit": "g",
+      "pack": 300,
+      "price": 2100,
+      "track_quantity": true
+    },
+    "양파": {
+      "unit": "g",
+      "pack": 200,
+      "price": 1400,
+      "track_quantity": true
+    },
+    "당근": {
+      "unit": "g",
+      "pack": 200,
+      "price": 1600,
+      "track_quantity": true
+    },
+    "햄": {
+      "unit": "g",
+      "pack": 200,
+      "price": 3900,
+      "track_quantity": true
+    },
+    "냉동만두": {
+      "unit": "개",
+      "pack": 12,
+      "price": 4500,
+      "track_quantity": true
+    },
+    "고춧가루": {
+      "unit": "g",
+      "pack": 100,
+      "price": 4900,
+      "track_quantity": false
+    },
+    "부침가루": {
+      "unit": "g",
+      "pack": 500,
+      "price": 2900,
+      "track_quantity": true
+    }
+  },
+  "recipes": [
+    {
+      "id": "egg_fried_rice",
+      "name": "대파 달걀볶음밥",
+      "kind": "main",
+      "minutes": 12,
+      "ingredients": {
+        "밥": 180,
+        "달걀": 1,
+        "대파": 12,
+        "식용유": 5,
+        "소금": 1
+      },
+      "steps": [
+        "대파를 송송 썰고 달걀은 볼에 풀어둬요.",
+        "팬에 식용유를 두르고 대파를 볶아 향을 낸 뒤 달걀을 넣고 저어가며 익혀요.",
+        "밥과 소금을 넣은 뒤 밥알을 풀어가며 전체가 뜨거워질 때까지 볶아요."
+      ]
+    },
+    {
+      "id": "kimchi_fried_rice",
+      "name": "노릇한 김치볶음밥",
+      "kind": "main",
+      "minutes": 15,
+      "ingredients": {
+        "밥": 180,
+        "김치": 80,
+        "대파": 8,
+        "식용유": 7,
+        "간장": 3
+      },
+      "steps": [
+        "김치와 대파를 잘게 썰어요.",
+        "팬에 식용유를 두르고 대파와 김치를 차례로 볶아요.",
+        "밥과 간장을 넣고 밥알을 풀어가며 고루 볶아요."
+      ]
+    },
+    {
+      "id": "tuna_mayo_bowl",
+      "name": "참치마요 덮밥",
+      "kind": "main",
+      "minutes": 11,
+      "ingredients": {
+        "밥": 180,
+        "참치": 60,
+        "마요네즈": 15,
+        "간장": 4,
+        "김가루": 3
+      },
+      "steps": [
+        "밥을 따뜻하게 데우고 참치는 기름을 빼요.",
+        "참치에 마요네즈와 간장을 섞어요.",
+        "따뜻한 밥에 참치마요를 올리고 김가루를 뿌려요."
+      ]
+    },
+    {
+      "id": "butter_egg_bowl",
+      "name": "간장버터 달걀밥",
+      "kind": "main",
+      "minutes": 10,
+      "ingredients": {
+        "밥": 180,
+        "달걀": 1,
+        "버터": 8,
+        "간장": 5
+      },
+      "steps": [
+        "따뜻한 밥에 버터와 간장을 넣고 섞어요.",
+        "팬에서 달걀을 부쳐 흰자와 노른자가 다 익도록 해요.",
+        "달걀을 밥 위에 올려 덮밥처럼 먹어요."
+      ]
+    },
+    {
+      "id": "spicy_noodles",
+      "name": "새콤달콤 비빔국수",
+      "kind": "main",
+      "minutes": 16,
+      "ingredients": {
+        "소면": 90,
+        "고추장": 18,
+        "식초": 8,
+        "설탕": 6,
+        "오이": 40
+      },
+      "steps": [
+        "오이를 가늘게 채 썰고 고추장, 식초, 설탕을 섞어 양념을 만들어요.",
+        "소면은 포장 안내에 따라 삶은 뒤 찬물에 헹궈 물기를 빼요.",
+        "소면과 양념을 버무리고 오이를 올려요."
+      ]
+    },
+    {
+      "id": "soft_tofu_soup_rice",
+      "name": "순두부 달걀 국밥",
+      "kind": "main",
+      "minutes": 18,
+      "ingredients": {
+        "밥": 160,
+        "순두부": 160,
+        "달걀": 1,
+        "대파": 10,
+        "간장": 6
+      },
+      "steps": [
+        "냄비에 물과 간장을 넣고 끓인 뒤 순두부를 떠 넣어요.",
+        "대파와 풀어 둔 달걀을 넣고 달걀이 다 익을 때까지 끓여요.",
+        "따뜻한 밥에 국을 부어 내요."
+      ]
+    },
+    {
+      "id": "soy_tofu_bowl",
+      "name": "노릇한 간장 두부덮밥",
+      "kind": "main",
+      "minutes": 17,
+      "ingredients": {
+        "밥": 180,
+        "두부": 140,
+        "양파": 40,
+        "식용유": 6,
+        "간장": 10,
+        "설탕": 3
+      },
+      "steps": [
+        "두부의 물기를 제거하고 한입 크기로 썰어요. 양파도 잘게 썰어요.",
+        "팬에 식용유를 두른 뒤 두부를 노릇하게 굽고 양파를 넣어 볶아요.",
+        "간장과 설탕을 넣어 살짝 졸이고 밥 위에 올려요."
+      ]
+    },
+    {
+      "id": "ham_fried_rice",
+      "name": "한 팬 햄 채소볶음밥",
+      "kind": "main",
+      "minutes": 19,
+      "ingredients": {
+        "밥": 180,
+        "햄": 55,
+        "양파": 35,
+        "당근": 25,
+        "식용유": 6,
+        "소금": 1
+      },
+      "steps": [
+        "햄, 양파, 당근을 밥알과 함께 먹기 좋게 잘게 썰어요.",
+        "팬에 식용유를 두르고 채소를 익히다가 햄을 넣어 볶아요.",
+        "밥을 넣어 고루 볶고 소금으로 간을 맞춰요."
+      ]
+    },
+    {
+      "id": "crispy_dumplings",
+      "name": "바삭 군만두",
+      "kind": "side",
+      "minutes": 9,
+      "ingredients": {
+        "냉동만두": 4,
+        "식용유": 5
+      },
+      "steps": [
+        "팬에 식용유를 얇게 둘러 만두가 겹치지 않게 놓아요.",
+        "포장 조리법에 따라 속까지 충분히 익힌 뒤 겉을 노릇하게 구워요."
+      ]
+    },
+    {
+      "id": "cucumber_salad",
+      "name": "아삭한 오이무침",
+      "kind": "side",
+      "minutes": 7,
+      "ingredients": {
+        "오이": 90,
+        "고춧가루": 3,
+        "식초": 8,
+        "설탕": 4,
+        "소금": 1
+      },
+      "steps": [
+        "씻은 오이를 먹기 좋게 썰고 소금으로 가볍게 간해요.",
+        "고춧가루, 식초, 설탕을 섞어 오이와 바로 버무려요."
+      ]
+    },
+    {
+      "id": "kimchi_pancake",
+      "name": "바삭 김치전",
+      "kind": "side",
+      "minutes": 14,
+      "ingredients": {
+        "김치": 55,
+        "부침가루": 45,
+        "대파": 7,
+        "식용유": 8
+      },
+      "steps": [
+        "김치와 대파를 잘게 썰고 부침가루에 찬물을 조금씩 섞어 반죽해요.",
+        "반죽에 김치와 대파를 넣고 기름 두른 팬에 얇게 펼쳐요.",
+        "아랫면이 굳고 가장자리가 노릇해지면 뒤집어 마저 익혀요."
+      ]
+    },
+    {
+      "id": "steamed_egg",
+      "name": "몽글몽글 달걀찜",
+      "kind": "side",
+      "minutes": 10,
+      "ingredients": {
+        "달걀": 1,
+        "대파": 5,
+        "소금": 1
+      },
+      "steps": [
+        "달걀을 풀고 물, 다진 대파, 소금을 섞어 내열 그릇에 담아요.",
+        "뚜껑을 살짝 덮어 찜기에 올리고 가운데까지 익었는지 확인해요."
+      ]
+    }
+  ]
+}
